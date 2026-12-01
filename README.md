@@ -14,3 +14,13 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
 Yoklama, notlar ve diğer portal kayıtları mevcut projede tarayıcıda tutulur. Yeni alan adı veya farklı tarayıcı kullanıldığında eski kayıtlar otomatik olarak taşınmaz.
+
+## Vercel kurulumu
+
+1. Bu arşivin içeriğini GitHub deponuza yükleyin. `api`, `src`, `public`, `package.json` ve `vercel.json` aynı dizinde olmalı.
+2. Vercel'de doğru GitHub deposunu seçin. `package.json` depo kökündeyse Root Directory ayarını `./` bırakın.
+3. Framework Preset olarak Vite kullanın. Build Command `npm run build`, Output Directory `dist`. Vercel bu dizini derleme sırasında oluşturur.
+4. Settings → Environment Variables bölümünde Production için `PORTAL_USERNAME`, `PORTAL_PASSCODE` ve `SESSION_SECRET` tanımlayın. Oturum anahtarı için yukarıdaki komutu kullanabilirsiniz. Değerleri GitHub'a eklemeyin.
+5. Yeni bir deployment başlatın. Yayımlanan adresin sonuna `/api/auth/status` eklediğinizde `{"needsSetup":false,"configuredViaEnv":true}` görmelisiniz. Sonra ana sayfadan giriş yapın.
+
+Vercel, giriş API'sini Node.js Function olarak çalıştırır. Giriş denemesi sayacı ve çıkışta iptal edilen oturumlar işlem belleğinde tutulur. Bu durum farklı Function örnekleri arasında paylaşılmaz.
